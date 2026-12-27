@@ -431,7 +431,7 @@ Import('boost_env', 'boost_test_dict')
 mlib_env = boost_env.Clone()
 mlib_env.Append(CPPPATH = ['#libs/boost-logging']) #, LIBS = ['pthread']))
 # libboost_system.a linking is needed only for static builds
-mlib_env.Append( LIBS = ['boost_filesystem', 'boost_system', 'boost_regex'] )
+mlib_env.Append( LIBS = ['boost_filesystem', 'boost_regex'] )
 mlib_env.Append(**user_options_dict['ASL_DCT'])
 Export('mlib_env')
 
