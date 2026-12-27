@@ -54,8 +54,8 @@ void ForAllSelected(FTOFunctor fto_fnr, TextObjFunctor txt_fnr)
 {
     MenuRegion& mn_rgn = CurMenuRegion();
 
-    bool fto_continue = fto_fnr;
-    bool txt_continue = txt_fnr;
+    bool fto_continue = static_cast<bool>(fto_fnr);
+    bool txt_continue = static_cast<bool>(txt_fnr);
     //Comp::ListObj::ArrType& lst = mn_rgn.List();
     //for( int i=0; (fto_continue || txt_continue) && i<(int)sel_arr.size(); ++i )
     boost_foreach( Comp::MediaObj* obj, SelectedMediaObjs() )

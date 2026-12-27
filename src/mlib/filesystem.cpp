@@ -29,7 +29,6 @@
 // в 1.51 v2 удалена полностью (svn diff -r 77555:HEAD -- boost/version.hpp | less)
 #if BOOST_MINOR_VERSION >= 51
 #define BOOST_FS_3 boost::filesystem
-#include <boost/filesystem/path_traits.hpp> // boost::filesystem::convert()
 #include <boost/filesystem/directory.hpp>
 #else
 #define BOOST_FS_3 boost::filesystem3

@@ -9,7 +9,6 @@
 #include <boost/filesystem/path.hpp>
 #include <boost/filesystem/exception.hpp>
 #include <boost/filesystem/operations.hpp>
-#include <boost/filesystem/convenience.hpp> // fs::create_directories()
 
 #if BOOST_FILESYSTEM_VERSION == 3
 #define BFS_VERSION_3

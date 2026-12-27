@@ -24,8 +24,8 @@
 
 // :TRICKY: хорошо бы автор не поменял v4 на другой адрес
 #include <boost/regex/config.hpp>
-#include <boost/regex/v4/regbase.hpp>
-#include <boost/regex/v4/match_flags.hpp>
+#include <boost/regex/v5/regbase.hpp>
+#include <boost/regex/v5/match_flags.hpp>
 
 #include <boost/mpl/bool.hpp>
 #include <mlib/ptr.h>

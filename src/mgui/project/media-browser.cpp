@@ -1032,7 +1032,7 @@ void OnMBChangeCursor(MediaBrowser& brw, Gtk::Button* edit_btn)
 {
     bool is_on = false;
     if( MediaItem mi = GetCurMedia(brw) )
-        is_on = GetViewerFunctor(mi);
+        is_on = static_cast<bool>(GetViewerFunctor(mi));
 
     edit_btn->set_sensitive(is_on);
 }
