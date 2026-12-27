@@ -37,7 +37,7 @@ void Serialization::SaveArchiever::SerializeStringableImpl(ToStringConverter fnr
         node->set_attribute(name, fnr());
     else
         // считаем, что неименованный параметр - только один
-        node->set_child_text(fnr());
+        node->set_first_child_text(fnr());
 }
 
 void Serialization::LoadArchiever::SerializeStringableImpl(FromStringConverter fnr)
@@ -46,7 +46,7 @@ void Serialization::LoadArchiever::SerializeStringableImpl(FromStringConverter f
         fnr(GetValue(ar, name));
     else
         // считаем, что неименованный параметр - только один
-        fnr(ar.OwnerNode()->get_child_text()->get_content());
+        fnr(ar.OwnerNode()->get_first_child_text()->get_content());
 }
 
 // // :TODO: в отладочном режиме посылаем более подробное исключение вместо
@@ -177,7 +177,7 @@ static void OpenFirstChild(Archieve& ar)
     // С 2.33.1 С++-обертки создаются по требованию (прозрачно, для не использующих
     // неофиц. доступ)
     // :KLUDGE: libxml++ не публикует в заголовках свою версию (а усложнение сборки
-    // через pkg-config --modversion libxml++-2.6 не стоит делать,- игра не стоит свеч)
+    // через pkg-config --modversion libxml++-3.0 не стоит делать,- игра не стоит свеч)
 #if IS_VERSION_GE(GLIBMM, 2, 27, 4)
     xmlpp::Node::create_wrapper(children);
 #endif

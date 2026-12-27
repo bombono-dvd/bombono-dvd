@@ -4,9 +4,6 @@
 
 ### Build system & dependencies
 
-- **build:** avoid dangling Glib list handles from `std::vector` returns
-- **build:** runtime detection for mkisofs/genisoimage/xoriso ISO creation
-- **build:** fix ffmpeg -format pattern detection for modern ffmpeg
 - **build:** port from `libxml++-2.6` to `libxml++-3.0`
 
 ## [1.2.5] - 2026-12-27

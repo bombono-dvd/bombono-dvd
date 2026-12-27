@@ -200,7 +200,7 @@ static void ScriptButton(xmlpp::Element* spu_node, bool is_select, const Rect& p
 {
     if( !is_select )
     {
-        xmlpp::Element* btn_node = spu_node->add_child("button");
+        xmlpp::Element* btn_node = spu_node->add_child_element("button");
         // :KLUDGE: должны быть четными
         Rect rct(plc);
         // для letterbox & 16:9
@@ -376,7 +376,7 @@ void MakeSubpictures(Menu mn, bool not_letterbox16_9, const std::string& mn_dir)
     
     xmlpp::Document doc;
     xmlpp::Element* root_node = doc.create_root_node("subpictures");
-    xmlpp::Element* spu_node = root_node->add_child("stream")->add_child("spu");
+    xmlpp::Element* spu_node = root_node->add_child_element("stream")->add_child_element("spu");
     spu_node->set_attribute("start", "00:00:00.0");
     spu_node->set_attribute("end",   "00:00:00.0");
     spu_node->set_attribute("highlight", highlight_fname);

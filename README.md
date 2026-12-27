@@ -47,7 +47,7 @@ Boyer-Moore algorithm code in src/mlib/sdk/memmem.h is licensed under docs/Pytho
 - dvdauthor      - http://dvdauthor.sourceforge.net/
 - dvd+rw-tools   - http://fy.chalmers.se/~appro/linux/DVD+RW/
 - twolame        - http://www.twolame.org/
-- libxml++       - http://libxmlplusplus.sourceforge.net/
+- libxml++       >= 3.0,- http://libxmlplusplus.sourceforge.net/
 - ffmpeg:        - http://www.ffmpeg.org/
   - libavformat, libswscale (compatible with ffmpeg 5 and ffmpeg 8)
   - (runtime) ffmpeg converter

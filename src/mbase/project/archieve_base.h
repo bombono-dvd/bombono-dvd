@@ -136,7 +136,7 @@ class Archieve
              void  MakeChild(const char* name = 0) 
                    { 
                        const char* tmp = (name && *name) ? name : "_temp_"; 
-                       AcceptNode(curNode->add_child(tmp));
+                       AcceptNode(curNode->add_child_element(tmp));
                    }
              void  CloseChild() 
                    { 

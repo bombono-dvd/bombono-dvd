@@ -22,7 +22,7 @@ BV.Targets = COMMAND_LINE_TARGETS
 # Dependency libraries & Settings
 
 # via pkg-config
-RequiredLibs = ['glibmm-2.4', 'libxml++-2.6', 'gtkmm-2.4']
+RequiredLibs = ['glibmm-2.4', 'libxml++-3.0', 'gtkmm-2.4']
 FFmpegLibs   = ['libavformat', 'libavcodec', 'libswscale', 'libavutil']
 RequiredLibs += FFmpegLibs
 
@@ -478,11 +478,11 @@ Export('mdemux_tests_env')
 # mbase
 #
 # Depends on: mlib
-# Depends on ext: glibmm-2.4, libxml++-2.6
+# Depends on ext: glibmm-2.4, libxml++-3.0
 #
 mbase_env = mlib_env.Clone()
 mbase_env.AppendUnique(**GetDict('glibmm-2.4'))
-mbase_env.AppendUnique(**GetDict('libxml++-2.6'))
+mbase_env.AppendUnique(**GetDict('libxml++-3.0'))
 Export('mbase_env')
 
 # 
