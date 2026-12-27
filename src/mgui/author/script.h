@@ -112,13 +112,20 @@ ExitData AsyncOFCall(const std::string& cmd, const std::string& out_dir, OutputF
 
 } // namespace Author
 
-// POSIX-народ бесповоротно ушел на cdrkit (genisoimage), но с Win32
+// POSIX-народ бесповоротно ушел на cdrkit (genisoimage), pero con Win32
 // у cdrkit хреново (только cygwin, нет собранного с growisofs с cdrkit под Win32) => потому - "вилка"
+// Se prefiere xorriso (moderno), luego mkisofs, luego genisoimage
 #ifdef _WIN32
-#define MK_ISO_CMD "mkisofs"
+#define MK_ISO_CMD_DEFAULT "mkisofs"
 #else
-#define MK_ISO_CMD "genisoimage"
+#define MK_ISO_CMD_DEFAULT "genisoimage"
 #endif
+
+// Comando detectado en tiempo de ejecución para crear imágenes ISO
+extern std::string MK_ISO_CMD;
+
+// Argumentos específicos para el comando ISO detectado
+std::string ISOArgs();
 
 #endif // #ifndef __MGUI_AUTHOR_SCRIPT_H__
 

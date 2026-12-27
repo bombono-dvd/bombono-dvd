@@ -41,6 +41,7 @@
 
 #include <mdemux/util.h> // Mpeg::SecToHMS()
 
+#include <cstdlib> // system() para detectar comandos en PATH
 #include <mlib/filesystem.h>
 #include <mlib/string.h>
 #include <mlib/sdk/logger.h>
@@ -1043,6 +1044,39 @@ static void RunAuthorCmd(const std::string& cmd, const char* app_name,
     }
 }
 
+std::string MK_ISO_CMD = MK_ISO_CMD_DEFAULT;
+
+// Verifica si un comando está disponible en PATH
+static bool CommandAvailable(const std::string& cmd)
+{
+    std::string test = "command -v " + cmd + " >/dev/null 2>&1";
+    return system(test.c_str()) == 0;
+}
+
+// Detecta qué comando de creación de ISO está disponible.
+// Preferencia: xorriso (moderno), luego mkisofs, luego genisoimage.
+static void DetectISOCommand()
+{
+    if( CommandAvailable("xorriso") )
+        MK_ISO_CMD = "xorriso";
+    else if( CommandAvailable("mkisofs") )
+        MK_ISO_CMD = "mkisofs";
+    else if( CommandAvailable("genisoimage") )
+        MK_ISO_CMD = "genisoimage";
+    // si no se encuentra ninguno, se conserva MK_ISO_CMD_DEFAULT
+}
+
+// Retorna los argumentos específicos para el comando ISO detectado
+std::string ISOArgs()
+{
+    std::string args;
+    if( MK_ISO_CMD == "xorriso" )
+        args = " -as mkisofs"; // xorriso emula mkisofs con -as mkisofs
+    AppendOpt(args, "-V", Author::ResDiscLabel());
+    AppendOpt(args, "-dvd-video", "dvd");
+    return args;
+}
+
 static std::string MkisofsArgs()
 {
     std::string mkisofs_args;
@@ -1233,8 +1267,13 @@ static void AuthorImpl(const std::string& out_dir)
 
             if( IsAuthorMode(Author::modDISK_IMAGE) )
             {
-                std::string cmd = MK_ISO_CMD + MkisofsArgs() + " > dvd.iso";
-                RunAuthorCmd(cmd, MK_ISO_CMD, of, out_dir);
+                DetectISOCommand();
+                std::string cmd;
+                if( MK_ISO_CMD == "xorriso" )
+                    cmd = MK_ISO_CMD + ISOArgs() + " -o dvd.iso";
+                else
+                    cmd = MK_ISO_CMD + ISOArgs() + " > dvd.iso";
+                RunAuthorCmd(cmd, MK_ISO_CMD.c_str(), of, out_dir);
             }
             else if( IsAuthorMode(Author::modBURN) )
                 RunBurnCmd(of, out_dir);

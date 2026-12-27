@@ -65,7 +65,7 @@ static void InitFoundStageTag(RefPtr<Gtk::TextTag> tag)
 }
 
 re::pattern DVDAuthorRE(RG_CMD_BEG"dvdauthor" RG_EW ".*-x" RG_EW RG_SPS RG_BW "DVDAuthor\\.xml" RG_EW);
-re::pattern MkIsoFsRE(RG_CMD_BEG MK_ISO_CMD RG_EW ".*-dvd-video" RG_EW ".*>.*" RG_BW "dvd.iso" RG_EW);
+re::pattern MkIsoFsRE(RG_CMD_BEG"(mkisofs|genisoimage|xorriso)" RG_EW ".*-dvd-video" RG_EW ".*dvd\\.iso" RG_EW);
 re::pattern GrowIsoFsRE(RG_CMD_BEG"growisofs" RG_EW ".*-dvd-compat" RG_EW ".*-dvd-video" RG_EW); 
 
 //static void PrintMatchResults(const re::match_results& what)
