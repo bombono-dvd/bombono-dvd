@@ -165,7 +165,8 @@ sigtype_text = """
 # undef signal
 #endif
 
-void (*signal ()) ();
+/* prototipo moderno (POSIX): signal() devuelve void (*)(int) */
+extern void (*signal (int, void (*) (int))) (int);
 int main ()
 {
     int i;
