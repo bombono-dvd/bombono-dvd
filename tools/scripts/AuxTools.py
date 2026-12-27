@@ -9,7 +9,7 @@ class BindEmitter:
         self.parent_emitter = parent_emitter
 
     def __call__(self, target, source, env):
-        self.parent_emitter(target, source, env)
+        target, source = self.parent_emitter(target, source, env)
 
         dir_node = env.Dir('.')
         #print target[0].path

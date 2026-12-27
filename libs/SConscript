@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 
 import BuildVars as BV
 Import('env', 'menv', 'user_options_dict')

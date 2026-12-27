@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # coding: utf-8
 
 from SConsTwin import MakeGenAction, IsSConsVersionGE
@@ -51,13 +51,13 @@ import ASettings
 #
 # Получение опций
 #
-user_options = Options(None, ARGUMENTS)
-user_options.AddOptions(
+user_options = Variables(None, ARGUMENTS)
+user_options.AddVariables(
         ('DVDLabel', 'DVD Label', ASettings.DVDLabel),
         ('DVDDrive', 'DVD drive to burn', ASettings.DVDDrive),
         ('DVDSpeed', 'Writing speed', ASettings.DVDSpeed)
     )
-user_options_env = Environment(ENV = os.environ, options = user_options)
+user_options_env = Environment(ENV = os.environ, variables = user_options)
 Help(user_options.GenerateHelpText(user_options_env))
 user_options_dict = user_options_env.Dictionary()
 
