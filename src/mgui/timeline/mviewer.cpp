@@ -62,21 +62,18 @@ void CopyContainer(Cont1& cont1, Cont2& cont2)
 
 Str::List GetFilenames(Gtk::FileChooser& fc)
 {
-    // я знаю, что это жутко неэффективно (2+1 копирования), но не актуально
-    typedef Glib::SListHandle<Glib::ustring> UList;
-    UList ulist = fc.get_filenames();
-
-    Str::List list;
-    CopyContainer(ulist, list);
-    return list;
+    // gtkmm3 returns std::vector<std::string> by value; do not wrap it in a
+    // Glib::SListHandle (that would keep dangling pointers to the temporary).
+    const std::vector<std::string> filenames = fc.get_filenames();
+    return Str::List(filenames.begin(), filenames.end());
 }
 
 void OpenFile(Gtk::FileChooser& fc, OpenFileFnr fnr)
 {
     try
     {
-        Glib::ustring fname_ = fc.get_filename();
-        const char*   fname  = fname_.c_str();
+        std::string fname_ = fc.get_filename();
+        const char* fname  = fname_.c_str();
 
         if( fs::exists(fname) && fs::is_directory(fname) )
         {

@@ -54,7 +54,8 @@ inline Gtk::TargetEntry MediaItemDnDTVTargetEntry()
 }  // namespace Project
 
 std::string UriListDnDType();
-typedef Glib::StringArrayHandle URIList;
+// gtkmm3 returns std::vector<Glib::ustring> from SelectionData::get_uris().
+typedef std::vector<Glib::ustring> URIList;
 
 void AddUriListTarget(std::list<Gtk::TargetEntry>& targets);
 
