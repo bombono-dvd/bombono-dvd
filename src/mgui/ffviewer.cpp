@@ -145,6 +145,20 @@ static double VideoFrameLength(AVCodecContext* dec, int ticks)
     return av_q2d(dec->time_base) * ticks;
 }
 
+// AVCodecContext::ticks_per_frame fue eliminado en FFmpeg 8;
+// se calcula a partir de framerate y time_base (como hacia FFmpeg antes)
+static int TicksPerFrame(AVCodecContext* dec)
+{
+    if( IsValidRational(dec->time_base) && dec->framerate.num > 0 && dec->framerate.den > 0 )
+    {
+        double ticks = av_q2d(av_inv_q(dec->framerate)) / av_q2d(dec->time_base);
+        int res = (int)(ticks + 0.5);
+        if( res > 0 )
+            return res;
+    }
+    return 1;
+}
+
 // в ffmpeg в декабре 2012 было принято решение вести MICRO-версии со 100,
 // чтобы пользователь мог различить ffmpeg против libav, также см. тест-код в функциях
 // avXXX_version() (похоже так хитро сделано, чтобы libav не смог простым образом
@@ -184,7 +198,7 @@ double FrameFPS(FFData& ffv)
             AVCodecContext* dec = st->codec;
             if( IsValidRational(dec->time_base) )
                 // не всегда работает для MPEG4+AVI (Пацаны)
-                res = 1.0/VideoFrameLength(dec, dec->ticks_per_frame);
+                res = 1.0/VideoFrameLength(dec, TicksPerFrame(dec));
         }
         
 #endif
@@ -283,8 +297,10 @@ void CloseInfo(FFData& ffi)
     if( ffi.IsOpened() )
     {
         // контекст кодека закрывается отдельно
+#if LIBAVCODEC_VERSION_INT < AV_VERSION_INT(62,0,0)
         if( ffi.videoIdx != -1 )
             avcodec_close(GetVideoCtx(ffi));
+#endif
         ffi.videoIdx = -1;
 
         // судя по тому как, например, поле ctx_flags нигде не обнуляется
@@ -885,7 +901,7 @@ static bool DoDecode(FFViewer& ffv)
         // пока же сделаем копипаст как в ffmpeg.c - см. особенности ffmpeg (compute_pkt_fields()) 
         AVStream* st = VideoStream(ffv);
         AVCodecParserContext *pctx = av_stream_get_parser(st);
-        int ticks    = pctx ? pctx->repeat_pict + 1 : dec->ticks_per_frame;
+        int ticks    = pctx ? pctx->repeat_pict + 1 : TicksPerFrame(dec);
         next_pts    += VideoFrameLength(dec, ticks);
     }
 
@@ -898,8 +914,6 @@ static bool DoDecode(FFViewer& ffv)
         // samples.mplayerhq.hu/MPEG2/dothack2.mpg (субтитры на 8й секунде)
         if( pkt.stream_index == ffv.videoIdx )
         {
-            dec->reordered_opaque = pkt.pts;
-            
             DoVideoDecode(ffv, got_picture, &pkt);
         }
 #if LIBAVCODEC_VERSION_INT >= AV_VERSION_INT(57,8,00)
@@ -926,7 +940,7 @@ static bool DoDecode(FFViewer& ffv)
         if( got_picture )
         {
             // * PTS текущего кадра
-            cur_pts = TS2Time(ffv.srcFrame.reordered_opaque, ffv);
+            cur_pts = TS2Time(ffv.srcFrame.pts, ffv);
             if( !IsTSValid(cur_pts) )
                 cur_pts = next_pts;
 
