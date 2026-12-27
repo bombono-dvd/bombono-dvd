@@ -114,7 +114,9 @@ ExitData AsyncOFCall(const std::string& cmd, const std::string& out_dir, OutputF
 
 // POSIX-народ бесповоротно ушел на cdrkit (genisoimage), pero con Win32
 // у cdrkit хреново (только cygwin, нет собранного с growisofs с cdrkit под Win32) => потому - "вилка"
-// Se prefiere xorriso (moderno), luego mkisofs, luego genisoimage
+// Se prefiere mkisofs/genisoimage (soportan -dvd-video para DVD-Video),
+// luego xorriso como fallback (no soporta -dvd-video en modo -as mkisofs;
+// la ISO puede no ser reconocida como DVD-Video por VLC).
 #ifdef _WIN32
 #define MK_ISO_CMD_DEFAULT "mkisofs"
 #else

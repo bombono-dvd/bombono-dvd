@@ -231,10 +231,10 @@ ActionFunctor PackOutput(ConstructorApp& app, const std::string& /*prj_fname*/)
 
         // *
         {
-            Gtk::VBox& box = PackStart(vbox, NewManaged<Gtk::VBox>());
+            Gtk::VBox& box = PackStart(vbox, NewManaged<Gtk::VBox>(), Gtk::PACK_EXPAND_WIDGET);
             PackProgressBar(box, es);
 
-            Gtk::Expander& expdr = PackStart(box, NewManaged<Gtk::Expander>(_("Show/_hide Details"), true));
+            Gtk::Expander& expdr = PackStart(box, NewManaged<Gtk::Expander>(_("Show/_hide Details"), true), Gtk::PACK_EXPAND_WIDGET);
             Gtk::TextView& txt_view = es.detailsView;
             txt_view.set_size_request(0, 200);
             expdr.add(PackDetails(txt_view));

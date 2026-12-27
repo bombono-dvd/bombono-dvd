@@ -1054,15 +1054,16 @@ static bool CommandAvailable(const std::string& cmd)
 }
 
 // Detecta qué comando de creación de ISO está disponible.
-// Preferencia: xorriso (moderno), luego mkisofs, luego genisoimage.
+// Preferencia: mkisofs y genisoimage (soportan -dvd-video para DVD-Video),
+// luego xorriso como fallback (no soporta -dvd-video en modo -as mkisofs).
 static void DetectISOCommand()
 {
-    if( CommandAvailable("xorriso") )
-        MK_ISO_CMD = "xorriso";
-    else if( CommandAvailable("mkisofs") )
+    if( CommandAvailable("mkisofs") )
         MK_ISO_CMD = "mkisofs";
     else if( CommandAvailable("genisoimage") )
         MK_ISO_CMD = "genisoimage";
+    else if( CommandAvailable("xorriso") )
+        MK_ISO_CMD = "xorriso";
     // si no se encuentra ninguno, se conserva MK_ISO_CMD_DEFAULT
 }
 
@@ -1073,7 +1074,10 @@ std::string ISOArgs()
     if( MK_ISO_CMD == "xorriso" )
         args = " -as mkisofs"; // xorriso emula mkisofs con -as mkisofs
     AppendOpt(args, "-V", Author::ResDiscLabel());
-    AppendOpt(args, "-dvd-video", "dvd");
+    // -dvd-video es específico de mkisofs/genisoimage (cdrtools/cdrkit);
+    // xorriso -as mkisofs no lo soporta, por tanto se omite para xorriso.
+    if( MK_ISO_CMD != "xorriso" )
+        AppendOpt(args, "-dvd-video", "dvd");
     return args;
 }
 

@@ -3,6 +3,7 @@
 *.vpwhistu
 *.vtg
 *.pyc
+*.bmd
 
 /build*/
 config.opts

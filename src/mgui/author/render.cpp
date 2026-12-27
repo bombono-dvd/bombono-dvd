@@ -1221,19 +1221,18 @@ void TestFFmpegForDVDEncoding(const std::string& conts)
 {
     CheckNoCodecs(CheckForCodecList(conts));
 
-    static re::pattern dvd_format("^ .E dvd" RG_EW);
+    // ffmpeg >= 6.x changed -formats output: capability column is now 2 chars
+    // (D=demux, E=encode, space=none) instead of old 3-char codes with media type.
+    // Match "E" (encode capability) followed by spaces and the format/codec name.
+    static re::pattern dvd_format("E" RG_SPS "dvd" RG_EW);
     CheckStrippedFFmpeg(dvd_format, conts, "dvd format");
 
-// :TRICKY: с версии libavcodec 54 при выводе начальный пробел не ставят => поэтому ?
-// ("спасибо" Anton Khirnov за очередное "улучшение") 
-#define _CPP_ "^ ?"
-    static re::pattern mpeg2video_codec(_CPP_ ".EV... mpeg2video" RG_EW);
+    static re::pattern mpeg2video_codec("E" RG_SPS "mpeg2video" RG_EW);
     CheckStrippedFFmpeg(mpeg2video_codec, conts, "mpeg2 video encoder");
 
     // по факту ffmpeg всегда использует ac3, однако mp2 тоже возможен
-    static re::pattern ac3_codec(_CPP_ ".EA... ac3" RG_EW);
+    static re::pattern ac3_codec("E" RG_SPS "ac3" RG_EW);
     CheckStrippedFFmpeg(ac3_codec, conts, "ac3 audio encoder");
-#undef _CPP_
 }
 
 TripleVersion FindAVVersion(const std::string& conts, const char* avlib_name)
