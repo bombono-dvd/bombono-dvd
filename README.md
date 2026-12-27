@@ -40,7 +40,8 @@ Boyer-Moore algorithm code in src/mlib/sdk/memmem.h is licensed under docs/Pytho
 
 - gtk+           >= 2.8,- http://www.gtk.org/
 - gtkmm          >= 2.4,- http://www.gtkmm.org/
-- SCons          >= 0.96.1,- http://www.scons.org/
+- SCons          >= 4.0,- http://www.scons.org/
+- Python         >= 3,- https://www.python.org/
 - mjpegtools     >= 1.8.0,- http://mjpeg.sourceforge.net/
 - libdvdread     - http://www.dtek.chalmers.se/groups/dvd/
 - dvdauthor      - http://dvdauthor.sourceforge.net/
@@ -48,13 +49,13 @@ Boyer-Moore algorithm code in src/mlib/sdk/memmem.h is licensed under docs/Pytho
 - twolame        - http://www.twolame.org/
 - libxml++       - http://libxmlplusplus.sourceforge.net/
 - ffmpeg:        - http://www.ffmpeg.org/
-  - libavformat, libswscale 
+  - libavformat, libswscale (compatible with ffmpeg 5 and ffmpeg 8)
   - (runtime) ffmpeg converter
 - enca:          - http://gitorious.org/enca
 
-### II. You need SCons to build Bombono DVD
+### II. You need SCons and Python 3 to build Bombono DVD
 
-You need SCons to build Bombono DVD - maybe the best build tool ever. ;)
+You need SCons (>= 4.0) and Python 3 to build Bombono DVD - maybe the best build tool ever. ;)
 SCons is just make&autotools&libtool all together. Type:
 
 1) unpack
