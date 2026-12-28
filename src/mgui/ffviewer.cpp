@@ -506,6 +506,11 @@ bool OpenInfo(FFData& ffi, const char* fname, FFDiagnosis& diag)
         //
         ffi.iCtx = ic;
     
+        // Detect if FFmpeg opened the file as image2 demuxer (still image like JPG/PNG)
+        // In this case we should treat it as a still image, not as video
+        if( ic->iformat && ic->iformat->name && strcmp(ic->iformat->name, "image2") == 0 )
+            diag.isImage2 = true;
+    
 #ifdef AVFORMAT_54
         av_res = avformat_find_stream_info(ic, 0);
 #else

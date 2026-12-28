@@ -117,8 +117,9 @@ struct FFDiagnosis
 {
     std::string  errStr;
            bool  isElemStream; // элементарный видеопоток
+           bool  isImage2;     // ffmpeg opened as image2 demuxer (still image)
 
-    FFDiagnosis(): isElemStream(false) {}
+    FFDiagnosis(): isElemStream(false), isImage2(false) {}
 };
 
 bool OpenInfo(FFData& ffi, const char* fname, FFDiagnosis& diag);
