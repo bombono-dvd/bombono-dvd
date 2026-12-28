@@ -378,6 +378,8 @@ Gtk::ScrolledWindow& PackInScrolledWindow(Gtk::Widget& wdg, bool need_hz)
     scr_win.set_policy( need_hz ? Gtk::POLICY_AUTOMATIC : Gtk::POLICY_NEVER, 
                         Gtk::POLICY_AUTOMATIC );
 
+    wdg.set_hexpand(true);
+    wdg.set_vexpand(true);
     scr_win.add(wdg);
     return scr_win;
 }

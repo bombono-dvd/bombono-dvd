@@ -237,7 +237,10 @@ ActionFunctor PackOutput(ConstructorApp& app, const std::string& /*prj_fname*/)
             Gtk::Expander& expdr = PackStart(box, NewManaged<Gtk::Expander>(_("Show/_hide Details"), true), Gtk::PACK_EXPAND_WIDGET);
             Gtk::TextView& txt_view = es.detailsView;
             txt_view.set_size_request(0, 200);
-            expdr.add(PackDetails(txt_view));
+            Gtk::Widget& details_widget = PackDetails(txt_view);
+            details_widget.set_hexpand(true);
+            details_widget.set_vexpand(true);
+            expdr.add(details_widget);
         }
 
         Gtk::Button& build_btn = Add(PackStart(vbox, MakeNullAlg()), es.ExecButton());

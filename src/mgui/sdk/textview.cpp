@@ -123,5 +123,7 @@ void ApplyTag(Gtk::TextView& txt_view, const TextIterRange& tir,
 
 Gtk::Widget& PackDetails(Gtk::TextView& txt_view)
 {
+    txt_view.set_hexpand(true);
+    txt_view.set_vexpand(true);
     return PackWidgetInFrame(PackInScrolledWindow(txt_view, true), Gtk::SHADOW_ETCHED_IN);
 }
