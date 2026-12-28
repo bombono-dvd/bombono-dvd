@@ -158,9 +158,14 @@ def AdjustConfigOptions(env):
             # :TRICKY: nobody but me uses so old scons, so I do it straight
             dict = { 'CPPDEFINES': ['_LARGEFILE_SOURCE', ('_FILE_OFFSET_BITS', '64')] }
         else:
-            dict = BV.ParseFlagsForCommand('getconf LFS_CFLAGS', 1)
-            dict.update(BV.ParseFlagsForCommand('getconf LFS_LDFLAGS'))
-            dict.update(BV.ParseFlagsForCommand('getconf LFS_LIBS'))
+            try:
+                dict = BV.ParseFlagsForCommand('getconf LFS_CFLAGS', 1)
+                dict.update(BV.ParseFlagsForCommand('getconf LFS_LDFLAGS'))
+                dict.update(BV.ParseFlagsForCommand('getconf LFS_LIBS'))
+            except OSError:
+                # musl libc maneja Large File Support (LFS) de forma nativa y por defecto.
+                # getconf no reconoce las variables LFS_*, por lo que devolvemos un dict vacío.
+                dict = {}
         AdjustConfigOptions.lfs = dict
     env.Append(**AdjustConfigOptions.lfs)
 
