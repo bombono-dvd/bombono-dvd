@@ -36,15 +36,15 @@ msgstr "Menú"
 
 #: src/mgui/dvdimport.cpp:84
 msgid "Choose Source DVD-Video"
-msgstr "Elija Vídeo DVD fuente"
+msgstr "Elija Video DVD fuente"
 
 #: src/mgui/dvdimport.cpp:87
 msgid "Select Videos to Import"
-msgstr "Seleccione Vídeos para Importar"
+msgstr "Seleccione Videos para Importar"
 
 #: src/mgui/dvdimport.cpp:90
 msgid "Select Folder to Save Videos"
-msgstr "Seleccione Directorio para Guardar los Vídeos"
+msgstr "Seleccione Directorio para Guardar los Videos"
 
 #: src/mgui/dvdimport.cpp:93
 msgid "Importing..."
@@ -90,7 +90,7 @@ msgstr "¡Error al importar!"
 
 #: src/mgui/dvdimport.cpp:521
 msgid "Videos successfully imported."
-msgstr "Vídeos satisfactoriamente importados."
+msgstr "Videos satisfactoriamente importados."
 
 #: src/mgui/dvdimport.cpp:522
 msgid "Import has been interrupted."
@@ -98,11 +98,11 @@ msgstr "Importación interrumpida"
 
 #: src/mgui/dvdimport.cpp:556
 msgid "DVD-Video Import"
-msgstr "Importar Vídeo DVD"
+msgstr "Importar Video DVD"
 
 #: src/mgui/dvdimport.cpp:579
 msgid "Choose DVD disc, DVD folder or iso image file."
-msgstr "Elija un disco DVD, directorio DVD o un fichero de imagen ISO."
+msgstr "Elija un disco DVD, directorio DVD o un archivo de imagen ISO."
 
 #: src/mgui/dvdimport.cpp:597
 msgid "NTSC/PAL mismatch. Try another disc or import to project of corresponding type."
@@ -145,11 +145,11 @@ msgstr "roto por señal %1%"
 #. показывается не HIG-ого)
 #: src/mgui/ffviewer.cpp:352
 msgid "No such file"
-msgstr "Fichero no encontrado"
+msgstr "Archivo no encontrado"
 
 #: src/mgui/ffviewer.cpp:362
 msgid "Unknown file format"
-msgstr "Formato de fichero desconocido"
+msgstr "Formato de archivo desconocido"
 
 #. например .webm для FFmpeg <= 0.5
 #: src/mgui/ffviewer.cpp:380
@@ -159,22 +159,22 @@ msgstr "No se puede encontrar información del flujo: %1%"
 
 #: src/mgui/ffviewer.cpp:402
 msgid "No video stream found"
-msgstr "No se encontró ningún flujo de vídeo"
+msgstr "No se encontró ningún flujo de video"
 
 #: src/mgui/ffviewer.cpp:414
 msgid "Can't find the file duration"
-msgstr "No se encuentra la duración del fichero"
+msgstr "No se encuentra la duración del archivo"
 
 #. в 99% отсутствие нач. времени - элементарный поток = без контейнера;
 #. см. особенности ffmpeg, update_initial_timestamps()
 #: src/mgui/ffviewer.cpp:422
 msgid "Start time of the file is unknown"
-msgstr "El tiempo de inicio del fichero es desconocido"
+msgstr "El tiempo de inicio del archivo es desconocido"
 
 #. проверка индекса/возможности перемещения
 #: src/mgui/ffviewer.cpp:430
 msgid "Can't seek through the file"
-msgstr "No se puede buscar a través del fichero"
+msgstr "No se puede buscar a través del archivo"
 
 #: src/mgui/ffviewer.cpp:449
 #, boost-format
@@ -223,7 +223,7 @@ msgstr "Salida"
 
 #: src/mgui/mux.cpp:175
 msgid "Select elementary video"
-msgstr "Seleccione vídeo elemental"
+msgstr "Seleccione video elemental"
 
 #: src/mgui/mux.cpp:176
 msgid "Select audio"
@@ -234,11 +234,11 @@ msgstr "Seleccione audio"
 #: src/mgui/project/media-browser.cpp:884
 #: src/mgui/timeline/layout-draw.cpp:156
 msgid "Video"
-msgstr "Vídeo"
+msgstr "Video"
 
 #: src/mgui/mux.cpp:183
 msgid "MPEG2 elementary video (m2v)"
-msgstr "vídeo elemental MPEG2 (m2v)"
+msgstr "video elemental MPEG2 (m2v)"
 
 #: src/mgui/mux.cpp:188
 #: src/mgui/project/menu-browser.cpp:372
@@ -252,15 +252,15 @@ msgstr "Audio para el DVD"
 
 #: src/mgui/mux.cpp:216
 msgid "Elementary video file is not selected."
-msgstr "El fichero de Vídeo Elemental no esta seleccionado."
+msgstr "El archivo de Video Elemental no esta seleccionado."
 
 #: src/mgui/mux.cpp:218
 msgid "Audio file is not selected."
-msgstr "El fichero de audio no esta seleccionado"
+msgstr "El archivo de audio no esta seleccionado"
 
 #: src/mgui/mux.cpp:220
 msgid "Output file name is empty."
-msgstr "El nombre de fichero de salida esta vacio"
+msgstr "El nombre de archivo de salida esta vacio"
 
 #: src/mgui/prefs.cpp:137
 msgid "You need to restart the application for the changes to take place"
@@ -272,7 +272,7 @@ msgstr "Preferencias de Bombono DVD"
 
 #: src/mgui/prefs.cpp:183
 msgid "Show File Browser"
-msgstr "Mostrar Visor de ficheros"
+msgstr "Mostrar Visor de archivos"
 
 #: src/mgui/prefs.cpp:192
 msgid "_Default project type"
@@ -280,11 +280,11 @@ msgstr "Tipo de Proyecto por _defecto"
 
 #: src/mgui/prefs.cpp:195
 msgid "Default _folder for authoring"
-msgstr "Direct_orio de autoría por defecto:"
+msgstr "Direct_orio de edición por defecto:"
 
 #: src/mgui/prefs.cpp:200
 msgid "_Play authoring result in"
-msgstr "Re_producir el resultado de la autoría en"
+msgstr "Re_producir el resultado de la edición en"
 
 #: src/mgui/prefs.cpp:210
 msgid "Multi-core CPU support"
@@ -292,11 +292,11 @@ msgstr "Soporte CPU Multi-núcleo"
 
 #: src/mgui/prefs.cpp:211
 msgid "Make use of multi-core CPU for transcoding videos quickly; 1 is not to use multi-coreness, safe minimum (no possible CPU overheat)"
-msgstr "Hacer uso del CPU multi-núcleo para transcodificar vídeos rápidamente; 1 no es para usar sin multi-núcleo, asegúrese al mínimo (imposible el sobrecalentamiento en el CPU)"
+msgstr "Utiliza procesadores multinúcleo para transcodificar vídeos rápidamente; la opción 1 consiste en no aprovechar la capacidad multinúcleo, lo cual constituye un mínimo seguro (sin riesgo de sobrecalentamiento de la CPU)"
 
 #: src/mgui/win_utils.cpp:423
 msgid "Replacing the file overwrite its contents."
-msgstr "Reemplazando el fichero sobreescribiendo su contenido."
+msgstr "Reemplazando el archivo, sobreescribiendo su contenido."
 
 #: src/mgui/author/burn.cpp:192
 msgid "Auto"
@@ -325,12 +325,12 @@ msgstr "No hay disco DVD en la unidad. Coloque uno en blanco y presione Aceptar.
 #: src/mgui/author/burn.cpp:359
 #, boost-format
 msgid "Disc with type \"%1%\" is found in the drive but for DVD-Video disc type should be one from: DVD-R, DVD+R, DVD-RW, DVD+RW. Load a clear one with right type and press OK."
-msgstr "Un disco de tipo \"%1%\" se encuentra en la unidad, pero el tipo de disco para Vídeo DVD debería ser uno de: DVD-R, DVD+R, DVD-RW, DVD+RW. Coloque uno vacío con el tipo correcto y presione aceptar."
+msgstr "Un disco de tipo \"%1%\" se encuentra en la unidad, pero el tipo de disco para Video DVD debería ser uno de: DVD-R, DVD+R, DVD-RW, DVD+RW. Coloque uno vacío con el tipo correcto y presione aceptar."
 
 #: src/mgui/author/burn.cpp:368
 #, boost-format
 msgid "Disc with type \"%1%\" in the drive is not clear. Only clear recordable discs can be used for burning DVD-Video. Load a clear one and press OK."
-msgstr "El disco en la unidad de tipo \"%1%\" no está vacío. Solo un disco vacío puede ser usado para grabar un Vídeo DVD. Coloque uno vacío y presione Aceptar."
+msgstr "El disco en la unidad de tipo \"%1%\" no está vacío. Solo un disco vacío puede ser usado para grabar un Video DVD. Coloque uno vacío y presione Aceptar."
 
 #: src/mgui/author/burn.cpp:375
 #, boost-format
@@ -352,7 +352,7 @@ msgstr "capítulo  \"%1%\" en \"%2%\" es demasiado corto (%3% seg)"
 
 #: src/mgui/author/indicator.cpp:73
 msgid "Transcoding videos"
-msgstr "Transcodificando vídeos"
+msgstr "Transcodificando videos"
 
 #: src/mgui/author/indicator.cpp:74
 msgid "Rendering menus"
@@ -360,7 +360,7 @@ msgstr "Renderizando menús"
 
 #: src/mgui/author/indicator.cpp:75
 msgid "Generating DVD-Video"
-msgstr "Generando Vídeo DVD"
+msgstr "Generando Video DVD"
 
 #: src/mgui/author/indicator.cpp:76
 msgid "Creating ISO image"
@@ -390,7 +390,7 @@ msgstr[0] "%1% seg restante"
 
 #: src/mgui/author/output.cpp:57
 msgid "DVD-Video Building"
-msgstr "Construcción del Vídeo DVD"
+msgstr "Construcción del Video DVD"
 
 #: src/mgui/author/output.cpp:67
 #, boost-format
@@ -399,7 +399,7 @@ msgstr "_Cancelar %1%"
 
 #: src/mgui/author/output.cpp:68
 msgid "_Build DVD-Video"
-msgstr "Cre_ar Vídeo DVD"
+msgstr "Cre_ar Video DVD"
 
 #. * куда
 #. :TODO: хотелось бы видеть полный путь до папки
@@ -419,7 +419,7 @@ msgstr "Selecciona direc_torio de salida:"
 
 #: src/mgui/author/output.cpp:182
 msgid "Choose author mode"
-msgstr "Elija modo de Autoría:"
+msgstr "Elija modo de Edición:"
 
 #. цель по умолчанию
 #: src/mgui/author/output.cpp:189
@@ -464,12 +464,12 @@ msgstr "El resultado esta aquí"
 
 #: src/mgui/author/output.cpp:412
 msgid "You can run authoring manually by executing command \"scons\" at the specified folder. Also, see README file for other options over there."
-msgstr "Usted puede ejecutar la autoría manualmente mediante  el comando \"scons\" en el directorio especificado. Véase también el fichero README para otras opciones."
+msgstr "Usted puede ejecutar la edición manualmente mediante  el comando \"scons\" en el directorio especificado. Véase también el archivo README para otras opciones."
 
 #. Translators: impossible to go on!
 #: src/mgui/author/output.cpp:436
 msgid "Authoring is cancelled."
-msgstr "Autoría cancelada."
+msgstr "Edición cancelada."
 
 #: src/mgui/author/output.cpp:447
 #, boost-format
@@ -487,13 +487,13 @@ msgid ""
 "Folder %1% is not empty. We need to remove all files in it before authoring.\n"
 "Continue?"
 msgstr ""
-"El directorio %1% no está vacío. Se necesita borrar todos los ficheros en él antes de la autoría.\n"
+"El directorio %1% no está vacío. Se necesita borrar todos los archivos en él antes de la edición.\n"
 "¿Continuar?"
 
 #: src/mgui/author/output.cpp:472
 #, boost-format
 msgid "Error during removing files: %1%"
-msgstr "Error durante la remoción de ficheros: %1%"
+msgstr "Error durante la remoción de archivos: %1%"
 
 #: src/mgui/author/output.cpp:710
 #, boost-format
@@ -535,7 +535,7 @@ msgstr "Elementos \"%1%\" y \"%2%\" se superponen en menú \"%3%\""
 #. 9GB
 #: src/mgui/author/output.cpp:865
 msgid "9GB limit for video is exceeded (one VTS should be less)"
-msgstr "Límite de 9GiB para vídeo se excede (un VTS podría ser menos)"
+msgstr "Límite de 9GiB para video se excede (un VTS podría ser menos)"
 
 #: src/mgui/author/output.cpp:868
 msgid "32 character limit for disc label is exceeded"
@@ -560,7 +560,7 @@ msgstr "Orden no encontrada"
 
 #: src/mgui/author/script.cpp:534
 msgid "There is no media (video or menu)."
-msgstr "No hay medios (vídeo o menú)."
+msgstr "No hay medios (video o menú)."
 
 #: src/mgui/author/script.cpp:1332
 #, boost-format
@@ -699,7 +699,7 @@ msgstr "Herramienta de Texto"
 
 #: src/mgui/editor/toolbar.cpp:668
 msgid "Add Item"
-msgstr "Añadir elemento"
+msgstr "Agregar elemento"
 
 #: src/mgui/editor/toolbar.cpp:690
 msgid "Font Name"
@@ -751,7 +751,7 @@ msgstr "no"
 #: src/mgui/project/add.cpp:107
 #: src/mgui/project/media-browser.cpp:449
 msgid "Video bitrate"
-msgstr "Tasa de bits de vídeo"
+msgstr "Tasa de bits de video"
 
 #: src/mgui/project/add.cpp:108
 #: src/mgui/project/media-browser.cpp:451
@@ -760,26 +760,26 @@ msgstr "kbps"
 
 #: src/mgui/project/add.cpp:109
 msgid "Maximum data rate for video (9800 kbps) is exceeded."
-msgstr "Máxima tasa de datos para vídeo (9800 kbps) se excede."
+msgstr "Máxima tasa de datos para video (9800 kbps) se excede."
 
 #: src/mgui/project/add.cpp:112
 #, boost-format
 msgid "The %1% DVD-Video can accept MPEG-2 with resolutions: %2% only."
-msgstr "El Vídeo DVD %1% puede aceptar MPEG-2 con resoluciones: de solo %2%."
+msgstr "El Video DVD %1% puede aceptar MPEG-2 con resoluciones: de solo %2%."
 
 #: src/mgui/project/add.cpp:113
 #, boost-format
 msgid "The %1% DVD-Video can accept MPEG-2 with frame rate: %2% only."
-msgstr "El Vídeo DVD %1% puede aceptar MPEG-2 con una tasa de fotogramas: de solo %2%."
+msgstr "El Video DVD %1% puede aceptar MPEG-2 con una tasa de fotogramas: de solo %2%."
 
 #: src/mgui/project/add.cpp:114
 #, boost-format
 msgid "The %1% DVD-Video can accept MPEG-2 with aspects 4:3, 16:9 only."
-msgstr "El Vídeo DVD %1% puede aceptar MPEG-2 solo con aspectos de 4:3 y 16:9."
+msgstr "El Video DVD %1% puede aceptar MPEG-2 solo con aspectos de 4:3 y 16:9."
 
 #: src/mgui/project/add.cpp:134
 msgid "Video size"
-msgstr "Tamaño de Vídeo"
+msgstr "Tamaño de Video"
 
 #: src/mgui/project/add.cpp:154
 #: src/mgui/project/media-browser.cpp:485
@@ -801,7 +801,7 @@ msgstr "Remuxing requerido."
 
 #: src/mgui/project/add.cpp:246
 msgid "<b>Bombono DVD</b> can use \"DVD-ready\" video only now. Use muxing programs like \"mplex -f 8\" (from <b>mjpegtools</b>), mencoder (from <b>mplayer</b>) or <b>transcode</b> to make your video ready for <b>Bombono DVD</b>."
-msgstr "<b>Bombono DVD</b> puede usar solo vídeos DVD preparados por ahora. Use programas de muxing como \"mplex -f 8\" (de <b>mjpegtools</b>), mencoder (de <b>mplayer</b>)  o <b>transcode</b> para dejar su vídeo listo para <b>Bombono DVD</b>."
+msgstr "<b>Bombono DVD</b> puede usar solo videos DVD preparados por ahora. Use programas de muxing como \"mplex -f 8\" (de <b>mjpegtools</b>), mencoder (de <b>mplayer</b>)  o <b>transcode</b> para dejar su video listo para <b>Bombono DVD</b>."
 
 #: src/mgui/project/add.cpp:251
 msgid "DVD packs"
@@ -813,25 +813,25 @@ msgstr "paquetes NAV"
 
 #: src/mgui/project/add.cpp:260
 msgid "This video should be transcoded due to (errors in <span foreground=\"red\">red color</span>):"
-msgstr "Este Vídeo debe ser transcodificado debido a (errores en <span foreground=\"red\">red color</span>):"
+msgstr "Este Video debe ser transcodificado debido a (errores en <span foreground=\"red\">red color</span>):"
 
 #: src/mgui/project/add.cpp:262
 msgid "This video may not be added due to (errors in <span foreground=\"red\">red color</span>):"
-msgstr "Éste vídeo podría no ser agregado debido a (errores en <span foreground=\"red\">red color</span>):"
+msgstr "Éste video podría no ser agregado debido a (errores en <span foreground=\"red\">red color</span>):"
 
 #: src/mgui/project/add.cpp:275
 #, boost-format
 msgid "This video has %1% type can't be added \"as is\" to current project of %2% type. Create new project from menu \"Project->New Project\" with right type."
-msgstr "Este vídeo es de tipo %1% y no puede ser añadido \"como tal\" al proyecto actual de tipo %2%. Cree un nuevo proyecto desde el menú \"Proyecto->Nuevo Proyecto\" con el tipo correcto."
+msgstr "Este video es de tipo %1% y no puede ser añadido \"como tal\" al proyecto actual de tipo %2%. Cree un nuevo proyecto desde el menú \"Proyecto->Nuevo Proyecto\" con el tipo correcto."
 
 #: src/mgui/project/add.cpp:280
 #, boost-format
 msgid "This video has %1% type and can't be added to current project of %2% type. Create new project from menu \"Project->New Project\" with right type."
-msgstr "Este vídeo es de tipo %1% y no puede ser agregado al proyecto actual de tipo %2%. Cree un nuevo proyecto desde el menú \"Proyecto->Nuevo Proyecto\" con el tipo"
+msgstr "Este video es de tipo %1% y no puede ser agregado al proyecto actual de tipo %2%. Cree un nuevo proyecto desde el menú \"Proyecto->Nuevo Proyecto\" con el tipo"
 
 #: src/mgui/project/add.cpp:315
 msgid "File doesn't exist."
-msgstr "El fichero no existe"
+msgstr "El archivo no existe"
 
 #: src/mgui/project/add.cpp:320
 msgid "Folders can't be added."
@@ -840,12 +840,12 @@ msgstr "Los directorios no pueden ser añadidos"
 #. по расширению выводим наиболее вероятную ошибку
 #: src/mgui/project/add.cpp:381
 msgid "Unknown file type."
-msgstr "Tipo de fichero desconocido"
+msgstr "Tipo de archivo desconocido"
 
 #: src/mgui/project/add.cpp:457
 #, boost-format
 msgid "Can't add file \"%1%\"."
-msgstr "No se puede añadir fichero \"%1%\"."
+msgstr "No se puede agregar archivo \"%1%\"."
 
 #: src/mgui/project/add.cpp:474
 #, boost-format
@@ -853,13 +853,13 @@ msgid ""
 "The file \"%1%\" looks like VOB from DVD.\n"
 "Run import?"
 msgstr ""
-"El fichero \"%1%\" parece ser un VOB de un DVD.\n"
+"El archivo \"%1%\" parece ser un VOB de un DVD.\n"
 "¿Ejecutar importación?"
 
 #: src/mgui/project/add.cpp:491
 #, boost-format
 msgid "The file \"%1%\" looks like elementary stream and need to be muxed before using. Run muxing?"
-msgstr "El fichero \"%1%\" parece ser un flujo elemental y necesita ser muxeado antes de usarse. ¿Ejecutar muxing?"
+msgstr "El archivo \"%1%\" parece ser un flujo elemental y necesita ser muxeado antes de usarse. ¿Ejecutar muxing?"
 
 #: src/mgui/project/add.cpp:558
 msgid "Also:"
@@ -868,11 +868,11 @@ msgstr "También:"
 #: src/mgui/project/add.cpp:574
 #, boost-format
 msgid "See more about preparing video for authoring in <a href=\"%1%\">online help</a>."
-msgstr "Consulte más información acerca de la preparación de vídeo para autoría en <a href=\"%1%\">ayuda en línea</a>."
+msgstr "Consulte más información acerca de la preparación de video para edición en <a href=\"%1%\">ayuda en línea</a>."
 
 #: src/mgui/project/add.cpp:588
 msgid "Can't add files:"
-msgstr "No se pueden añadir ficheros:"
+msgstr "No se pueden agregar archivos:"
 
 #: src/mgui/project/browser.cpp:133
 #, boost-format
@@ -891,7 +891,7 @@ msgstr "¿Realmente desea borrar el menú \"%1%\"?"
 
 #: src/mgui/project/browser.cpp:252
 msgid "First-Play media can be Video or Menu only."
-msgstr "Primera reproducción de medios puede ser de Vídeo o Menú solamente."
+msgstr "Primera reproducción de medios puede ser de Video o Menú solamente."
 
 #: src/mgui/project/browser.cpp:579
 #, boost-format
@@ -910,7 +910,7 @@ msgstr "No se puede obtener \"%1%\":%2%"
 
 #: src/mgui/project/mconstructor.cpp:361
 msgid "Bombono DVD is a DVD authoring program with nice and clean GUI"
-msgstr "Bombono DVD es un programa de autoría de DVD con una bonita y limpia GUI"
+msgstr "Bombono DVD es un programa de edición de DVD con una bonita y limpia GUI"
 
 #. dlg.set_authors(authors);
 #. dlg.set_documenters(documenters);
@@ -946,7 +946,7 @@ msgstr "Sa_lir"
 
 #: src/mgui/project/mconstructor.cpp:683
 msgid "Add Videos from _DVD"
-msgstr "Añadir Vídeos desde _DVD"
+msgstr "Agregar Videos desde _DVD"
 
 #: src/mgui/project/mconstructor.cpp:683
 msgid "DVD-Import Assistant"
@@ -1005,7 +1005,7 @@ msgstr "Dimensiones"
 
 #: src/mgui/project/media-browser.cpp:465
 msgid "Expected file size"
-msgstr "Tamaño esperado de fichero"
+msgstr "Tamaño esperado de archivo"
 
 #: src/mgui/project/media-browser.cpp:471
 msgid "_Restore default bitrate"
@@ -1013,7 +1013,7 @@ msgstr "_Restaurar la tasa de bits por defecto"
 
 #: src/mgui/project/media-browser.cpp:480
 msgid "Original file info"
-msgstr "Info del fichero Original"
+msgstr "Info del archivo Original"
 
 #. :TODO: убрать подчеркивание
 #: src/mgui/project/media-browser.cpp:484
@@ -1031,7 +1031,7 @@ msgstr "Número de flujos de audio"
 
 #: src/mgui/project/media-browser.cpp:499
 msgid "File size"
-msgstr "Tamaño de fichero"
+msgstr "Tamaño de archivo"
 
 #: src/mgui/project/media-browser.cpp:503
 msgid "Additional _ffmpeg options"
@@ -1048,11 +1048,11 @@ msgstr "Razón por la transcodificación"
 
 #: src/mgui/project/media-browser.cpp:551
 msgid "The video is DVD compliant."
-msgstr "El vídeo es una compilación de DVD"
+msgstr "El video es una compilación de DVD"
 
 #: src/mgui/project/media-browser.cpp:553
 msgid "The video is not MPEG2."
-msgstr "El vídeo no es MPEG2."
+msgstr "El video no es MPEG2."
 
 #: src/mgui/project/media-browser.cpp:636
 msgid "Do you want to adjust disc usage?"
@@ -1060,7 +1060,7 @@ msgstr "¿Desea ajustar el uso del disco?"
 
 #: src/mgui/project/media-browser.cpp:663
 msgid "Too many videos for this disc size. Please select a bigger disc size or remove some videos."
-msgstr "Demasiados vídeos para este tamaño de disco. Por favor seleccione un disco de mayor tamaño o remueva algunos vídeos."
+msgstr "Demasiados videos para este tamaño de disco. Por favor seleccione un disco de mayor tamaño o remueva algunos videos."
 
 #: src/mgui/project/media-browser.cpp:666
 #, boost-format
@@ -1088,7 +1088,7 @@ msgstr "Codificand_o"
 
 #: src/mgui/project/media-browser.cpp:749
 msgid "Add Subtitles"
-msgstr "Añadir Subtítulos"
+msgstr "Agregar Subtítulos"
 
 #: src/mgui/project/media-browser.cpp:825
 msgid "Rename"
@@ -1133,11 +1133,11 @@ msgstr "Lista de medios"
 
 #: src/mgui/project/media-browser.cpp:1027
 msgid "Add Media Files (Use Ctrl Button for Multiple Selection)"
-msgstr "Añadir fichero de medios (Use el botón Ctrl para selección múltiple)"
+msgstr "Agregar archivo de medios (Use el botón Ctrl para selección múltiple)"
 
 #: src/mgui/project/media-browser.cpp:1032
 msgid "Add Media from File Browser"
-msgstr "Añadir medio desde el visor de ficheros"
+msgstr "Agregar medio desde el visor de archivos"
 
 #: src/mgui/project/media-browser.cpp:1057
 msgid "Remove Media"
@@ -1145,7 +1145,7 @@ msgstr "Remover Medio"
 
 #: src/mgui/project/media-browser.cpp:1068
 msgid "Make Chapters for Video"
-msgstr "Crear Capítulos para el Vídeo"
+msgstr "Crear Capítulos para el Video"
 
 #: src/mgui/project/menu-browser.cpp:92
 #: src/mgui/project/menu-browser.cpp:582
@@ -1159,7 +1159,7 @@ msgstr "Menú Anterior"
 #: src/mgui/project/menu-browser.cpp:248
 #: src/mgui/project/menu-browser.cpp:256
 msgid "Next Video"
-msgstr "Próximo Vídeo"
+msgstr "Próximo Video"
 
 #: src/mgui/project/menu-browser.cpp:249
 #, boost-format
@@ -1176,12 +1176,12 @@ msgstr "Imagen Fi_ja"
 
 #: src/mgui/project/menu-browser.cpp:337
 msgid "Select external audio file"
-msgstr "Seleccionar fichero de audio externo"
+msgstr "Seleccionar archivo de audio externo"
 
 #: src/mgui/project/menu-browser.cpp:340
 #: src/mgui/project/menu-browser.cpp:342
 msgid "_Motion menu"
-msgstr "Menú _Móvil"
+msgstr "Menú _Animado"
 
 #: src/mgui/project/menu-browser.cpp:366
 msgid "Still menu with audio in the background"
@@ -1231,7 +1231,7 @@ msgstr "Lista de Menús"
 
 #: src/mgui/project/menu-browser.cpp:769
 msgid "Add Menu"
-msgstr "Añadir Menú"
+msgstr "Agregar Menú"
 
 #: src/mgui/project/menu-browser.cpp:774
 msgid "Remove Menu"
@@ -1248,7 +1248,7 @@ msgstr "Guardar Proyecto Como"
 #: src/mgui/project/serialize.cpp:116
 #, boost-format
 msgid "Can't open project file \"%1%\""
-msgstr "No se puede abrir el fichero de proyecto  \"%1%\""
+msgstr "No se puede abrir el archivo de proyecto  \"%1%\""
 
 #: src/mgui/project/serialize.cpp:189
 #, boost-format
@@ -1273,7 +1273,7 @@ msgstr "Recordar mi selección"
 
 #: src/mgui/project/serialize.cpp:312
 msgid "Project files (*.bmd)"
-msgstr "Fichero de Proyecto (*.bmd)"
+msgstr "Archivo de Proyecto (*.bmd)"
 
 #: src/mgui/project/serialize.cpp:318
 msgid "Open Project"
@@ -1299,11 +1299,11 @@ msgstr "Guardar C_ómo ..."
 #: src/mgui/timeline/layout.cpp:558
 #: src/mgui/timeline/select.cpp:212
 msgid "Add Chapter Point"
-msgstr "Añadir Marca de Capítulo"
+msgstr "Agregar Marca de Capítulo"
 
 #: src/mgui/timeline/mviewer.cpp:96
 msgid "Error while opening file:"
-msgstr "Error mientras se abría fichero"
+msgstr "Error mientras se abría archivo"
 
 #: src/mgui/timeline/mviewer.cpp:295
 msgid "Still images"
@@ -1312,7 +1312,7 @@ msgstr "Imágenes fijas"
 #. 0 надпись
 #: src/mgui/timeline/mviewer.cpp:305
 msgid "File Browser"
-msgstr "Visor de ficheros"
+msgstr "Visor de archivos"
 
 #: src/mgui/timeline/mviewer.cpp:335
 #: src/mgui/timeline/mviewer.cpp:377
@@ -1322,20 +1322,20 @@ msgstr "Todos los formatos"
 #: src/mgui/timeline/mviewer.cpp:337
 #: src/mgui/timeline/mviewer.cpp:379
 msgid "Video files"
-msgstr "Ficheros de Vídeo"
+msgstr "Archivos de Video"
 
 #: src/mgui/timeline/mviewer.cpp:339
 msgid "MPEG files"
-msgstr "Ficheros MPEG"
+msgstr "Archivos MPEG"
 
 #: src/mgui/timeline/mviewer.cpp:343
 #: src/mgui/timeline/mviewer.cpp:372
 msgid "All files (*.*)"
-msgstr "Todos los ficheros (*.*)"
+msgstr "Todos los archivos (*.*)"
 
 #: src/mgui/timeline/select.cpp:143
 msgid "A_dd to project"
-msgstr "Aña_dir al proyecto"
+msgstr "A_gregar al proyecto"
 
 #: src/mgui/timeline/select.cpp:146
 msgid "Save Frame..."
@@ -1368,7 +1368,7 @@ msgstr "Borrar todas las Marcas de Capítulo"
 #: src/mgui/timeline/select.cpp:224
 #: src/mgui/timeline/select.cpp:226
 msgid "Add Chapter Points at Intervals"
-msgstr "Añadir marcas de Capítulo en intervalos"
+msgstr "Agregar marcas de Capítulo en intervalos"
 
 #: src/mgui/timeline/select.cpp:234
 msgid "Save Current Frame"
