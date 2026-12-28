@@ -25,12 +25,13 @@
 #include <mlib/patterns.h>
 #include <string>
 #include <map>
+#include <vector>
 
-enum PlayAuthoring
+// Información de un reproductor externo detectado en tiempo de ejecución
+struct PlayerDef
 {
-    paTOTEM = 0,
-    paXINE,
-    paVLC       // позже добавим, если кому-то потребуется
+    std::string  binName;   // nombre del ejecutable en PATH
+    std::string  title;     // nombre para mostrar al usuario
 };
 
 struct Preferences: public Singleton<Preferences>
@@ -38,7 +39,8 @@ struct Preferences: public Singleton<Preferences>
              bool  isPAL;   // PAL vs NTSC
              bool  remMyTVChoice; // помнить выбор по умолчанию isPAL при старте
 
-    PlayAuthoring  player;
+      std::string  playerBin;   // nombre del ejecutable del reproductor seleccionado
+      std::string  playerTitle; // nombre para mostrar del reproductor seleccionado
       std::string  authorPath;
              bool  showSrcFileBrowser; // добавление медиа по-старому
               int  maxCPUWorkload;
@@ -59,6 +61,12 @@ void LoadPrefs();
 void SavePrefs();
 
 void ShowPrefs(Gtk::Window* win = 0);
+
+// Detecta reproductores de vídeo disponibles en PATH
+std::vector<PlayerDef> DetectAvailablePlayers();
+
+// Retorna la lista de reproductores detectados (llamar después de Init())
+const std::vector<PlayerDef>& GetAvailablePlayers();
 
 //
 // FileChooser не создает директории при set_filename(), если их нет, а 

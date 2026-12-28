@@ -652,29 +652,47 @@ static Gtk::ResponseType Run(Gtk::Dialog& dlg, bool run_modal,
 
 ///////////////////
 
-const guint RESPONSE_TOTEM = 0;
+const guint RESPONSE_PLAY  = 0;
 const guint RESPONSE_BURN  = 1;
 
-struct ExtPlayerData
+// Retorna el PlayerDef del reproductor seleccionado en prefs, o el primero disponible si no se encuentra
+static const PlayerDef& GetSelectedPlayer()
 {
-    const char* binName;
-    const char* title;
-};
+    const std::vector<PlayerDef>& players = GetAvailablePlayers();
+    if( players.empty() )
+    {
+        static PlayerDef empty;
+        return empty;
+    }
+    for( size_t i = 0; i < players.size(); i++ )
+        if( players[i].binName == Prefs().playerBin )
+            return players[i];
+    return players[0];
+}
 
-// см. комментарий про Preferences.player также
-ExtPlayerData EPDList[] = 
+// Busca el archivo VOB principal dentro de la estructura de DVD generada
+static std::string FindMainVob(const std::string& dvd_dir)
 {
-#ifdef _WIN32
-    { "vlc",   "VLC"   },
-#else
-    { "totem", "Totem" },
-    { "xine",  "Xine"  },
-#endif
-};
-
-ExtPlayerData GetEPD()
-{
-    return EPDList[Prefs().player];
+    fs::path vob_path = fs::path(dvd_dir) / "VIDEO_TS" / "VTS_01_1.VOB";
+    if( fs::exists(vob_path) )
+        return vob_path.string();
+    // fallback: cualquier .VOB en VIDEO_TS
+    fs::path vts_dir = fs::path(dvd_dir) / "VIDEO_TS";
+    if( fs::exists(vts_dir) )
+    {
+        // buscar el primer .VOB
+        // (simple: intentar VTS_01_1.VOB, luego VTS_01_0.VOB, luego cualquier cosa)
+        for( int n = 1; n <= 9; n++ )
+        {
+            fs::path try_path = vts_dir / ("VTS_01_" + Int2Str(n) + ".VOB");
+            if( fs::exists(try_path) )
+                return try_path.string();
+        }
+        fs::path try_path = vts_dir / "VTS_01_0.VOB";
+        if( fs::exists(try_path) )
+            return try_path.string();
+    }
+    return std::string();
 }
 
 static bool CheckAuthoringRes(const std::string& dir_str, std::string& dvd_dir)
@@ -691,11 +709,17 @@ static bool CheckAuthoringRes(const std::string& dir_str, std::string& dvd_dir)
 
 bool NotForPlay(guint response_id, const std::string& dir_str)
 {
-    bool res = true; 
-    if( response_id == RESPONSE_TOTEM )
+    bool res = true;
+    if( response_id == RESPONSE_PLAY )
     {
         res = false;
-        std::string cmd = GetEPD().binName;
+        const PlayerDef& pd = GetSelectedPlayer();
+        if( pd.binName.empty() )
+        {
+            ErrorBox("No video player found in PATH. Install vlc, mpv, parole, showtime, totem or xine.");
+            return true;
+        }
+        std::string cmd = pd.binName;
         if( Project::IsSConsAuthoring() )
         {
             cmd = boost::format("%1% %2%") % GetSConsName() % cmd % bf::stop;
@@ -706,7 +730,13 @@ bool NotForPlay(guint response_id, const std::string& dir_str)
             std::string dvd_dir;
             if( CheckAuthoringRes(dir_str, dvd_dir) )
             {
-                cmd = boost::format("%1% \"dvd://%2%\"") % cmd % dvd_dir % bf::stop;
+                std::string vob_path = FindMainVob(dvd_dir);
+                if( vob_path.empty() )
+                {
+                    ErrorBox("Can't find playable VOB file in " + dvd_dir);
+                    return true;
+                }
+                cmd = boost::format("%1% \"%2%\"") % cmd % vob_path % bf::stop;
                 Execution::SimpleSpawn(cmd.c_str());
             }
         }
@@ -780,7 +810,16 @@ static void PostBuildOperation(const std::string& res, const std::string& dir_st
                                    Gtk::MESSAGE_INFO, Gtk::BUTTONS_NONE);
             dlg.set_secondary_text(desc_str, true);
 
-            dlg.add_button(BF_("_Play in %1%") % (Prefs().player == paTOTEM ? "Totem" : "Xine") % bf::stop, RESPONSE_TOTEM);
+            const PlayerDef& selPlayer = GetSelectedPlayer();
+            if( selPlayer.binName.empty() )
+            {
+                dlg.add_button(_("_No video player found"), Gtk::RESPONSE_OK);
+                dlg.set_response_sensitive(Gtk::RESPONSE_OK, false);
+            }
+            else
+            {
+                dlg.add_button(BF_("_Play in %1%") % selPlayer.title % bf::stop, RESPONSE_PLAY);
+            }
             dlg.add_button(_("_Burn to DVD"),   RESPONSE_BURN);
             std::string dvd_drive;
             if( /*(es.mode == modBURN) ||*/ !Author::IsBurnerSetup(dvd_drive) )
