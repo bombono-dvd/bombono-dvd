@@ -319,7 +319,7 @@ int CalcVRateAuto(DVDDims dd)
 
 // в kbit/s, как у DeVeDe
 const int MIN_TRANS_VRATE = 400;
-const int MAX_TRANS_VRATE = 8500;
+const int MAX_TRANS_VRATE = 9800;
 
 DVDTransData DVDDims2TDAuto(DVDDims dd)
 {
