@@ -193,8 +193,6 @@ Gtk::Frame& PackWidgetInFrame(Gtk::Widget& wdg, Gtk::ShadowType st, const std::s
 {
     Gtk::Frame& fram = NewManagedFrame(st, label);
 
-    wdg.set_hexpand(true);
-    wdg.set_vexpand(true);
     fram.add(wdg);
     return fram;
 }
