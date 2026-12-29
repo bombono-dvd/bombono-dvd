@@ -378,7 +378,9 @@ static void OnDlgAbout()
 }
 
 
-typedef Glib::ListHandle<Gtk::Widget*> WidgetListHandle;
+// gtkmm3 returns std::vector<Gtk::Widget*> by value from get_children().
+// Glib::ListHandle over that temporary would hold dangling pointers.
+typedef std::vector<Gtk::Widget*> WidgetListHandle;
 static Gtk::RadioMenuItem* GetNthGo(ConstructorApp& app, int pos)
 {
     WidgetListHandle children = app.GoMenu().get_children();

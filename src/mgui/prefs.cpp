@@ -38,6 +38,9 @@
 #include <mbase/resources.h>
 
 #include <mlib/gettext.h>
+
+#include <cstdlib>   // system() para detectar comandos en PATH
+#include <algorithm> // std::find
 #include <mlib/filesystem.h>
 #include <mlib/sdk/logger.h>
 
@@ -82,13 +85,68 @@ static bool LoadPrefs(const char* fname, const Project::ArchieveFnr& fnr)
 
 const int PREFS_VERSION = 7;
 
+namespace
+{
+
+// Verifica si un comando está disponible en PATH
+bool CommandAvailable(const std::string& cmd)
+{
+    std::string test = "command -v " + cmd + " >/dev/null 2>&1";
+    return system(test.c_str()) == 0;
+}
+
+// Lista de reproductores candidatos (binario, nombre para mostrar)
+struct PlayerCandidate
+{
+    const char* binName;
+    const char* title;
+};
+
+} // namespace
+
+std::vector<PlayerDef> DetectAvailablePlayers()
+{
+    static const PlayerCandidate candidates[] =
+    {
+        { "vlc",    "VLC"    },
+        { "mpv",    "MPV"    },
+        { "parole", "Parole" },
+        { "showtime", "Showtime" },
+        { "totem",  "Totem"  },
+        { "xine",   "Xine"   },
+    };
+
+    std::vector<PlayerDef> res;
+    for( size_t i = 0; i < sizeof(candidates)/sizeof(candidates[0]); i++ )
+    {
+        if( CommandAvailable(candidates[i].binName) )
+        {
+            PlayerDef pd;
+            pd.binName = candidates[i].binName;
+            pd.title   = candidates[i].title;
+            res.push_back(pd);
+        }
+    }
+    return res;
+}
+
+static std::vector<PlayerDef> g_availablePlayers;
+
+const std::vector<PlayerDef>& GetAvailablePlayers()
+{
+    return g_availablePlayers;
+}
+
 void SerializePrefs(Project::Archieve& ar)
 {
     ar("PAL",    Prefs().isPAL  );
     if( CanSrl(ar, 6) )
         ar("RemMyTVChoice", Prefs().remMyTVChoice);
     
-    ar("Player", Prefs().player );
+    if( CanSrl(ar, 6) )
+        ar("PlayerBin", Prefs().playerBin );
+    else
+        ar("Player", Prefs().playerBin );
 
     if( CanSrl(ar, 2) )
         ar("DefAuthorPath", Prefs().authorPath);
@@ -104,12 +162,20 @@ void Preferences::Init()
 {
     isPAL  = true;
     remMyTVChoice = false;
-    player = paTOTEM;
+    playerBin.clear();
+    playerTitle.clear();
     authorPath = (fs::path(Glib::get_user_cache_dir()) / "bombono-dvd-video").string();
     showSrcFileBrowser = false;
     maxCPUWorkload = 1;
     
     is2Pass = false;
+
+    g_availablePlayers = DetectAvailablePlayers();
+    if( !g_availablePlayers.empty() )
+    {
+        playerBin  = g_availablePlayers[0].binName;
+        playerTitle = g_availablePlayers[0].title;
+    }
 }
 
 const char* PrefsName = "preferences.xml";
@@ -198,9 +264,15 @@ void ShowPrefs(Gtk::Window* win)
         TryDefaultAuthorPath(a_btn);
         AppendWithLabel(vbox, a_btn, _("Default _folder for authoring"));
 
-        pl_cmb.append_text("Totem");
-        pl_cmb.append_text("Xine");
-        pl_cmb.set_active(Prefs().player);
+        const std::vector<PlayerDef>& players = GetAvailablePlayers();
+        for( size_t i = 0; i < players.size(); i++ )
+            pl_cmb.append_text(players[i].title);
+        // seleccionar el que está guardado en prefs, o el primero disponible
+        int active = 0;
+        for( size_t i = 0; i < players.size(); i++ )
+            if( players[i].binName == Prefs().playerBin )
+                active = (int)i;
+        pl_cmb.set_active(active);
         AppendWithLabel(vbox, pl_cmb, _("_Play authoring result in"));
 
         fb_btn.set_active(Prefs().showSrcFileBrowser);
@@ -226,7 +298,13 @@ void ShowPrefs(Gtk::Window* win)
     //if( Gtk::RESPONSE_OK == dlg.run() )
     {
         Prefs().isPAL  = tv_cmb.get_active_row_number() == 0;
-        Prefs().player = (PlayAuthoring)pl_cmb.get_active_row_number();
+        const std::vector<PlayerDef>& players = GetAvailablePlayers();
+        int active = pl_cmb.get_active_row_number();
+        if( active >= 0 && active < (int)players.size() )
+        {
+            Prefs().playerBin  = players[active].binName;
+            Prefs().playerTitle = players[active].title;
+        }
         Prefs().authorPath = a_btn.get_filename();
         Prefs().showSrcFileBrowser = fb_btn.get_active();
         Prefs().maxCPUWorkload = wl_hs.get_value();

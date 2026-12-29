@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 Import('mdemux_tests_env', 'user_options_dict', 'UnitTest')
 
 lib_mdemux_tests_env = mdemux_tests_env.Clone()

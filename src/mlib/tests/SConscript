@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 Import('mlib_tests_env', 'user_options_dict', 'UnitTest')
 
 lib_mlib_tests_env = mlib_tests_env.Clone()

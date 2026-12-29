@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 Import('mcomposite_tests_env', 'user_options_dict', 'UnitTest')
 
 bin_mcomposite_tests_env = mcomposite_tests_env.Clone()

@@ -78,10 +78,10 @@ GchBuilder = SCons.Builder.Builder(action = GchAction,
 
 
 def SetPCHDependencies(target, source, env, gch_key):
-    if env.has_key(gch_key) and env[gch_key]:
+    if env.get(gch_key):
         gch_node = env[gch_key]
         # Murav'jov - alternative variant
-        if env.has_key('DepGch') and env['DepGch']:
+        if env.get('DepGch'):
             env.Depends(target, gch_node)
         else:
             scanner = GetCScannerFunc()
@@ -135,9 +135,24 @@ def generate(env):
     # client is to set GCHSUFFIX (gcc -> '.gch', clang -> '.pch')
     #env['GCHSUFFIX']  = '.gch'
 
+    def AddEmitter(builder, suffix, emitter):
+        # SCons 4 keeps per-suffix emitters in a dictionary
+        if hasattr(builder, 'add_emitter'):
+            builder.add_emitter(suffix, emitter)
+            return
+        if suffix not in builder.emitter:
+            builder.emitter[suffix] = emitter
+            return
+        old_emitter = builder.emitter[suffix]
+
+        def ChainedEmitter(target, source, env, old=old_emitter, new=emitter):
+            target, source = old(target, source, env)
+            return new(target, source, env)
+        builder.emitter[suffix] = ChainedEmitter
+
     for suffix in SCons.Util.Split('.c .C .cc .cxx .cpp .c++'):
-        env['BUILDERS']['StaticObject'].add_emitter( suffix, static_pch_emitter )
-        env['BUILDERS']['SharedObject'].add_emitter( suffix, shared_pch_emitter )
+        AddEmitter(env['BUILDERS']['StaticObject'], suffix, static_pch_emitter)
+        AddEmitter(env['BUILDERS']['SharedObject'], suffix, shared_pch_emitter)
 
 
 def exists(env):

@@ -343,7 +343,14 @@ StorageItem CreateMedia(const char* fname, std::string& err_string)
     FFInfo ffi;
     FFDiagnosis ff_diag;
     if( OpenInfo(ffi, fname, ff_diag) )
-        md = new VideoMD;
+    {
+        // FFmpeg opened the file, but if it used image2 demuxer (still image like JPG/PNG),
+        // treat it as StillImageMD, not VideoMD
+        if( ff_diag.isImage2 )
+            md = new StillImageMD;
+        else
+            md = new VideoMD;
+    }
     else
     {
         bool must_be_video = ff_diag.isElemStream; // всякие .m2v

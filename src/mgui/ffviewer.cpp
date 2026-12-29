@@ -37,6 +37,7 @@
 #endif
 
 C_LINKAGE_BEGIN
+#include <libavcodec/avcodec.h>
 #include <libavutil/imgutils.h>
 C_LINKAGE_END
 
@@ -111,7 +112,7 @@ static AVStream* VideoStream(FFData& ffv)
 
 AVCodecContext* GetVideoCtx(FFData& ffv)
 {
-    return VideoStream(ffv)->codec;
+    return ffv.videoCtx;
 }
 
 static bool IsValidRational(const AVRational& r)
@@ -142,6 +143,20 @@ Point DAspectRatio(FFData& ffv)
 static double VideoFrameLength(AVCodecContext* dec, int ticks)
 {
     return av_q2d(dec->time_base) * ticks;
+}
+
+// AVCodecContext::ticks_per_frame fue eliminado en FFmpeg 8;
+// se calcula a partir de framerate y time_base (como hacia FFmpeg antes)
+static int TicksPerFrame(AVCodecContext* dec)
+{
+    if( IsValidRational(dec->time_base) && dec->framerate.num > 0 && dec->framerate.den > 0 )
+    {
+        double ticks = av_q2d(av_inv_q(dec->framerate)) / av_q2d(dec->time_base);
+        int res = (int)(ticks + 0.5);
+        if( res > 0 )
+            return res;
+    }
+    return 1;
 }
 
 // в ffmpeg в декабре 2012 было принято решение вести MICRO-версии со 100,
@@ -183,7 +198,7 @@ double FrameFPS(FFData& ffv)
             AVCodecContext* dec = st->codec;
             if( IsValidRational(dec->time_base) )
                 // не всегда работает для MPEG4+AVI (Пацаны)
-                res = 1.0/VideoFrameLength(dec, dec->ticks_per_frame);
+                res = 1.0/VideoFrameLength(dec, TicksPerFrame(dec));
         }
         
 #endif
@@ -282,8 +297,10 @@ void CloseInfo(FFData& ffi)
     if( ffi.IsOpened() )
     {
         // контекст кодека закрывается отдельно
+#if LIBAVCODEC_VERSION_INT < AV_VERSION_INT(62,0,0)
         if( ffi.videoIdx != -1 )
             avcodec_close(GetVideoCtx(ffi));
+#endif
         ffi.videoIdx = -1;
 
         // судя по тому как, например, поле ctx_flags нигде не обнуляется
@@ -294,6 +311,7 @@ void CloseInfo(FFData& ffi)
 #else
         av_close_input_file(ffi.iCtx);
 #endif
+        avcodec_free_context(&ffi.videoCtx);
         ffi.iCtx = 0;
     }
 }
@@ -437,8 +455,6 @@ bool OpenInfo(FFData& ffi, const char* fname, FFDiagnosis& diag)
 {
     std::string& err_str = diag.errStr;
 
-    av_register_all();
-
     ASSERT( !ffi.IsOpened() );
     bool res = false;
 
@@ -490,6 +506,11 @@ bool OpenInfo(FFData& ffi, const char* fname, FFDiagnosis& diag)
         //
         ffi.iCtx = ic;
     
+        // Detect if FFmpeg opened the file as image2 demuxer (still image like JPG/PNG)
+        // In this case we should treat it as a still image, not as video
+        if( ic->iformat && ic->iformat->name && strcmp(ic->iformat->name, "image2") == 0 )
+            diag.isImage2 = true;
+    
 #ifdef AVFORMAT_54
         av_res = avformat_find_stream_info(ic, 0);
 #else
@@ -508,14 +529,14 @@ bool OpenInfo(FFData& ffi, const char* fname, FFDiagnosis& diag)
         for( int i=0; i < (int)ic->nb_streams; i++ )
         {
             AVStream* strm = ic->streams[i];
-            AVCodecContext* avctx = strm->codec;
-            if( SetIndex(video_idx, i, avctx->codec_type == AVMEDIA_TYPE_VIDEO) )
+            AVCodecParameters* avcp = strm->codecpar;
+            if( SetIndex(video_idx, i, avcp->codec_type == AVMEDIA_TYPE_VIDEO) )
                 ;
             else
                 // для демиксера имеет значение только NONE и ALL
                 strm->discard = AVDISCARD_ALL;
 
-            SetIndex(audio_idx, i, avctx->codec_type == AVMEDIA_TYPE_AUDIO);
+            SetIndex(audio_idx, i, avcp->codec_type == AVMEDIA_TYPE_AUDIO);
         }
 
         if( video_idx == -1 )
@@ -562,23 +583,29 @@ bool OpenInfo(FFData& ffi, const char* fname, FFDiagnosis& diag)
         }
     
         // открытие кодека
-        AVCodecContext* dec = ic->streams[video_idx]->codec;
-        // для H.264 и плохих TS
-        dec->strict_std_compliance = FF_COMPLIANCE_STRICT;
+        AVCodecParameters* decp = ic->streams[video_idx]->codecpar;
     
         // Chromium зачем-то выставляет явно, но такие значения уже по умолчанию
         //dec->error_concealment = FF_EC_GUESS_MVS | FF_EC_DEBLOCK;
         //dec->error_recognition = FF_ER_CAREFUL;
     
-        std::string tag_str = CodecID2Str(dec->codec_id);
+        std::string tag_str = CodecID2Str(decp->codec_id);
         // AVCodec - это одиночка, а AVCodecContext - состояние для него
         // в соответ. потоке контейнера 
-        AVCodec* codec = avcodec_find_decoder(dec->codec_id);
+        const AVCodec* codec = avcodec_find_decoder(decp->codec_id);
         if( !codec )
         {
             err_str = BF_("No decoder found for the stream: %1%") % tag_str % bf::stop;
             return false;
         }
+        AVCodecContext *dec;
+        ffi.videoCtx = dec = avcodec_alloc_context3(codec);
+        if( avcodec_parameters_to_context(dec, decp) < 0 )
+        {
+            err_str = _("Can't copy codec parameters");
+            return false;
+        }
+        dec->strict_std_compliance = FF_COMPLIANCE_STRICT;
 
         // :TRICKY: вся полезна инфо о дорожке, включая размеры видео, реально парсится 
         // в av_find_stream_info(), а в avcodec_open() - кодек только привязывается к
@@ -824,7 +851,15 @@ static void DoVideoDecode(FFViewer& ffv, int& got_picture, AVPacket* pkt)
         pkt->data = 0;
         pkt->size = 0;
     }
-    int av_res = avcodec_decode_video2(GetVideoCtx(ffv), &picture, &got_picture, pkt);
+    int av_res = avcodec_send_packet(GetVideoCtx(ffv), pkt);
+    if( av_res >= 0 )
+    {
+      av_res = avcodec_receive_frame(GetVideoCtx(ffv), &picture);
+      if( av_res >= 0 )
+      {
+        got_picture = 1;
+      }
+    }
 #else
     const uint8_t* buf = 0;
     int buf_sz = 0;
@@ -870,7 +905,8 @@ static bool DoDecode(FFViewer& ffv)
         // в идеале длительность уже была рассчитана в предыдущем pkt->duration;
         // пока же сделаем копипаст как в ffmpeg.c - см. особенности ffmpeg (compute_pkt_fields()) 
         AVStream* st = VideoStream(ffv);
-        int ticks    = st->parser ? st->parser->repeat_pict + 1 : dec->ticks_per_frame ;
+        AVCodecParserContext *pctx = av_stream_get_parser(st);
+        int ticks    = pctx ? pctx->repeat_pict + 1 : TicksPerFrame(dec);
         next_pts    += VideoFrameLength(dec, ticks);
     }
 
@@ -883,8 +919,6 @@ static bool DoDecode(FFViewer& ffv)
         // samples.mplayerhq.hu/MPEG2/dothack2.mpg (субтитры на 8й секунде)
         if( pkt.stream_index == ffv.videoIdx )
         {
-            dec->reordered_opaque = pkt.pts;
-            
             DoVideoDecode(ffv, got_picture, &pkt);
         }
 #if LIBAVCODEC_VERSION_INT >= AV_VERSION_INT(57,8,00)
@@ -911,7 +945,7 @@ static bool DoDecode(FFViewer& ffv)
         if( got_picture )
         {
             // * PTS текущего кадра
-            cur_pts = TS2Time(ffv.srcFrame.reordered_opaque, ffv);
+            cur_pts = TS2Time(ffv.srcFrame.pts, ffv);
             if( !IsTSValid(cur_pts) )
                 cur_pts = next_pts;
 
@@ -1082,7 +1116,7 @@ static bool CanByteSeek(AVFormatContext* ic)
     // переход по позиции не работает для avi, mkv - см. особенности ffmpeg
     // однако для без-заголовочных демиксеров (MPEG-PS, MPEG-TS) требуется
 
-    typedef std::map<std::string, AVInputFormat*> Map;
+    typedef std::map<std::string, const AVInputFormat*> Map;
     static Map map;
     if( map.empty() )
     {

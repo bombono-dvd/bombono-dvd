@@ -25,7 +25,7 @@ BuildRequires:  gettext
 BuildRequires:  gtkmm24-devel
 BuildRequires:  libdvdread-devel
 BuildRequires:  libstdc++-devel
-BuildRequires:  libxml++-devel
+BuildRequires:  libxml++30-devel
 BuildRequires:  mjpegtools-devel
 BuildRequires:  pkgconfig
 BuildRequires:  scons
