@@ -976,7 +976,9 @@ void RunConstructor(const std::string& prj_file_name, bool ask_save_on_exit)
         //swin.reset();
         Timer().Connect(bb::bind(&DestroyWin, b::ref(swin)), 500);
 
-        if( !Prefs().remMyTVChoice )
+        // La norma de TV (PAL/NTSC) ya esta guardada en el proyecto (*.bmd, Globals/PAL).
+        // Preguntar solo al abrir la app sin un proyecto cargado.
+        if( !Prefs().remMyTVChoice && !AData().IsProjectSet() )
             OnNewProject(app, true);
         
         Gtk::Main::run(app.win);
