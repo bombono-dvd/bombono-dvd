@@ -50,7 +50,13 @@ void Popup(Gtk::Menu& mn, GdkEventButton* event, bool show_all)
 {
     if( show_all )
         mn.show_all();
+#if GTK_CHECK_VERSION(3, 22, 0)
+    // popup_at_pointer() usa el evento (serial) para el agarre del puntero;
+    // el popup() antiguo en Wayland se cerraba al soltar el boton derecho
+    mn.popup_at_pointer((GdkEvent*)event);
+#else
     mn.popup(event->button, event->time);
+#endif
 }
 
 void AddEnabledItem(Gtk::Menu& menu, const char* name, const ActionFunctor& fnr, bool is_enabled)
