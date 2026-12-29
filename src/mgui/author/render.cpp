@@ -818,9 +818,11 @@ std::string FFmpegToDVDArgs(const std::string& out_fname, const AutoDVDTransData
         }
     }
     
-    return boost::format("%1% -aspect %2% %3% %4% -y %7% %5%%6%")
+    // las opciones de salida van antes del archivo de salida: los ffmpeg nuevos
+    // ignoran las que van despues de el (-vcodec copy, -pass, ...)
+    return boost::format("%1% -aspect %2% %3% %4% %5%%6% -y %7%")
         % target % (is_4_3 ? "4:3" : "16:9") % sz_str
-        % bitrate_str % FilenameForCmd(full_out_path) % add_audio_str % add_opts % bf::stop;
+        % bitrate_str % add_audio_str % add_opts % FilenameForCmd(full_out_path) % bf::stop;
 }
 
 std::string FFmpegToDVDArgs(const std::string& out_fname, bool is_4_3, bool is_pal)
